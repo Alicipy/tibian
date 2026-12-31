@@ -1,4 +1,5 @@
 import datetime
+from calendar import isleap
 from collections.abc import Sequence
 from dataclasses import astuple, dataclass
 from typing import TYPE_CHECKING
@@ -18,11 +19,16 @@ class Ticket:
     creation_date: datetime.date
 
     def is_tickets_birthday(self) -> bool:
-        day = tb_vars.get_today()
-        a = day.replace(year=1) == self.creation_date.replace(year=1) and (
-            day != self.creation_date
-        )
-        return a
+        today = tb_vars.get_today()
+        created = self.creation_date
+        if created.year >= today.year:
+            return False
+
+        birthday = (created.month, created.day)
+        if birthday == (2, 29) and not isleap(today.year):
+            birthday = (2, 28)
+
+        return (today.month, today.day) == birthday
 
 
 @dataclass
