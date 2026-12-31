@@ -52,31 +52,30 @@ class TestTickets:
 
         assert [birthday.age for birthday in birthdays] == expected_ages
 
-    def test_birthday_construction(self):
-        BirthdayTicket("B", "DEF Ticket birthday", "open", datetime.date(2018, 4, 3))
+    def test_birthday_filter_preserves_original_ticket(self, fixed_today):
+        ticket = Ticket("A", "Test ticket", "open", datetime.date(2021, 3, 1))
+
+        [birthday] = filter_for_birthday_tickets([ticket])
+
+        assert birthday.ticket is ticket
 
     def test_birthday_ticket__age_correctly_calculated(self, fixed_today):
-        t = BirthdayTicket("B", "DEF Ticket birthday", "open", datetime.date(2018, 3, 1))
-        assert t.age == 4
+        ticket = Ticket("B", "DEF Ticket birthday", "open", datetime.date(2018, 3, 1))
+        assert BirthdayTicket(ticket).age == 4
 
     def test_filter_for_birthday_tickets(self, fixed_today):
+        matching = Ticket("A", "Opened a year ago", "open", datetime.date(2021, 3, 1))
         tickets = [
             Ticket("E", "Leap-day ticket", "open", datetime.date(2020, 2, 29)),
-            Ticket("A", "ABC test ticket opened a year ago", "open", datetime.date(2021, 3, 1)),
+            matching,
             Ticket("B", "ABC test ticket opened today", "open", datetime.date(2022, 3, 1)),
             Ticket("C", "ABC test ticket not on this day", "open", datetime.date(2021, 4, 2)),
             Ticket("D", "ABC test ticket not on this month", "open", datetime.date(2021, 5, 1)),
         ]
 
-        expected = [
-            BirthdayTicket(
-                "A", "ABC test ticket opened a year ago", "open", datetime.date(2021, 3, 1)
-            ),
-        ]
-
         result = filter_for_birthday_tickets(tickets)
 
-        assert expected == result
+        assert result == [BirthdayTicket(matching)]
 
     def test_collect_open_tickets__two_sources__all_collected(self):
         t1 = [

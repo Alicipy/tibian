@@ -1,7 +1,7 @@
 import datetime
 
 from tibian.targets.stdout import StdoutTarget
-from tibian.tickets import BirthdayTicket
+from tibian.tickets import BirthdayTicket, Ticket
 
 
 class TestStdoutTarget:
@@ -11,8 +11,12 @@ class TestStdoutTarget:
 
     def test_get_open_tickets(self, capsys, fixed_today):
         birthday_tickets = [
-            BirthdayTicket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1)),
-            BirthdayTicket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1)),
+            BirthdayTicket(
+                Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1))
+            ),
+            BirthdayTicket(
+                Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1))
+            ),
         ]
 
         stdout = StdoutTarget(name="stdout_name", type="stdout")

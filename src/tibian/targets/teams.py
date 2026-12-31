@@ -37,8 +37,11 @@ class TeamsTarget(Target):
 
         if birthday_tickets:
             body["facts"] = [
-                {"name": ticket.name, "value": f"{ticket.title} ({ticket.age} year(s))"}
-                for ticket in birthday_tickets
+                {
+                    "name": birthday.ticket.name,
+                    "value": f"{birthday.ticket.title} ({birthday.age} year(s))",
+                }
+                for birthday in birthday_tickets
             ]
         else:
             body["text"] = "**It's no tickets birthday today :(**"

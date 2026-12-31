@@ -1,7 +1,7 @@
 import datetime
 from calendar import isleap
 from collections.abc import Sequence
-from dataclasses import astuple, dataclass
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -32,14 +32,16 @@ class Ticket:
 
 
 @dataclass
-class BirthdayTicket(Ticket):
+class BirthdayTicket:
+    ticket: Ticket
+
     @property
     def age(self) -> int:
-        return tb_vars.get_today().year - self.creation_date.year
+        return tb_vars.get_today().year - self.ticket.creation_date.year
 
 
 def filter_for_birthday_tickets(open_tickets: list[Ticket]) -> list[BirthdayTicket]:
-    return [BirthdayTicket(*astuple(t)) for t in open_tickets if t.is_tickets_birthday()]
+    return [BirthdayTicket(ticket) for ticket in open_tickets if ticket.is_tickets_birthday()]
 
 
 def collect_open_tickets(sources: Sequence["TicketSource"]) -> list[Ticket]:

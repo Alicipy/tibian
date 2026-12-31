@@ -4,7 +4,7 @@ import pytest
 from pydantic import HttpUrl
 
 from tibian.targets.teams import TeamsTarget
-from tibian.tickets import BirthdayTicket
+from tibian.tickets import BirthdayTicket, Ticket
 
 
 @pytest.fixture
@@ -24,8 +24,12 @@ class TestTeamsTarget:
 
     def test_announces_birthdays(self, teams_target_mock, requests_mock, fixed_today):
         birthday_tickets = [
-            BirthdayTicket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1)),
-            BirthdayTicket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1)),
+            BirthdayTicket(
+                Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1))
+            ),
+            BirthdayTicket(
+                Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1))
+            ),
         ]
 
         teams = teams_target_mock

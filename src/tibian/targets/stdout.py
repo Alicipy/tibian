@@ -11,5 +11,6 @@ class StdoutTarget(Target):
     type: Literal["stdout"] = "stdout"
 
     def announce_birthdays(self, birthday_tickets: Sequence["BirthdayTicket"]) -> None:
-        for bt in birthday_tickets:
-            print(f"{bt.name} '{bt.title}': {bt.age}")
+        for birthday in birthday_tickets:
+            ticket = birthday.ticket
+            print(f"{ticket.name} '{ticket.title}': {birthday.age}")
