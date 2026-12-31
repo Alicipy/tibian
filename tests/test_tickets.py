@@ -32,6 +32,26 @@ class TestTickets:
         t = Ticket("A", "ABC Ticket subscription", "open", day_of_ticket)
         assert not t.is_tickets_birthday()
 
+    @pytest.mark.parametrize(
+        ("created", "today", "expected_ages"),
+        [
+            ("2020-02-29", "2023-02-28", [3]),
+            ("2020-02-29", "2024-02-28", []),
+            ("2020-02-29", "2024-02-29", [4]),
+            ("2020-02-29", "2025-03-01", []),
+            ("2020-02-28", "2024-02-29", []),
+            ("2025-03-01", "2025-03-01", []),
+            ("2026-03-01", "2025-03-01", []),
+        ],
+    )
+    def test_birthday_filter_calendar_boundaries(self, mocker, created, today, expected_ages):
+        mocker.patch("tibian.vars.get_today", return_value=datetime.date.fromisoformat(today))
+        ticket = Ticket("A", "Test ticket", "open", datetime.date.fromisoformat(created))
+
+        birthdays = filter_for_birthday_tickets([ticket])
+
+        assert [birthday.age for birthday in birthdays] == expected_ages
+
     def test_birthday_construction(self):
         BirthdayTicket("B", "DEF Ticket birthday", "open", datetime.date(2018, 4, 3))
 
@@ -41,6 +61,7 @@ class TestTickets:
 
     def test_filter_for_birthday_tickets(self, fixed_today):
         tickets = [
+            Ticket("E", "Leap-day ticket", "open", datetime.date(2020, 2, 29)),
             Ticket("A", "ABC test ticket opened a year ago", "open", datetime.date(2021, 3, 1)),
             Ticket("B", "ABC test ticket opened today", "open", datetime.date(2022, 3, 1)),
             Ticket("C", "ABC test ticket not on this day", "open", datetime.date(2021, 4, 2)),
