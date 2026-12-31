@@ -9,13 +9,16 @@ class TestStdoutTarget:
         stdout = StdoutTarget(name="stdout_name")
         assert stdout.name == "stdout_name"
 
-    def test_get_open_tickets(self, capsys, fixed_today):
+    def test_get_open_tickets(self, capsys):
+        reference_date = datetime.date(2022, 3, 1)
         birthday_tickets = [
             BirthdayTicket(
-                Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1))
+                Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1)),
+                reference_date,
             ),
             BirthdayTicket(
-                Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1))
+                Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1)),
+                reference_date,
             ),
         ]
 

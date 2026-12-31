@@ -19,4 +19,4 @@ def test_main(mocker, fixed_today):
 
     main()
 
-    announce_mock.assert_called_once_with([], [BirthdayTicket(ticket)])
+    announce_mock.assert_called_once_with([], [BirthdayTicket(ticket, fixed_today)])

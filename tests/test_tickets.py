@@ -16,9 +16,9 @@ class TestTickets:
     def test_ticket_construction(self):
         Ticket("A", "ABC Ticket subscription", "open", datetime.date(2019, 2, 1))
 
-    def test_ticket__is_tickets_birthday__is_tickets_birthday(self, fixed_today):
+    def test_ticket_birthday_on_reference_date(self):
         t = Ticket("A", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1))
-        assert t.is_tickets_birthday()
+        assert t.is_tickets_birthday(datetime.date(2022, 3, 1))
 
     @pytest.mark.parametrize(
         "day_of_ticket",
@@ -28,12 +28,12 @@ class TestTickets:
             datetime.date(2021, 3, 2),
         ],
     )
-    def test_ticket__is_tickets_birthday__is_not_tickets_birthday(self, day_of_ticket, fixed_today):
+    def test_ticket_has_no_birthday_on_reference_date(self, day_of_ticket):
         t = Ticket("A", "ABC Ticket subscription", "open", day_of_ticket)
-        assert not t.is_tickets_birthday()
+        assert not t.is_tickets_birthday(datetime.date(2022, 3, 1))
 
     @pytest.mark.parametrize(
-        ("created", "today", "expected_ages"),
+        ("created", "reference_date", "expected_ages"),
         [
             ("2020-02-29", "2023-02-28", [3]),
             ("2020-02-29", "2024-02-28", []),
@@ -44,26 +44,33 @@ class TestTickets:
             ("2026-03-01", "2025-03-01", []),
         ],
     )
-    def test_birthday_filter_calendar_boundaries(self, mocker, created, today, expected_ages):
-        mocker.patch("tibian.vars.get_today", return_value=datetime.date.fromisoformat(today))
+    def test_birthday_filter_calendar_boundaries(self, created, reference_date, expected_ages):
         ticket = Ticket("A", "Test ticket", "open", datetime.date.fromisoformat(created))
 
-        birthdays = filter_for_birthday_tickets([ticket])
+        day = datetime.date.fromisoformat(reference_date)
+        birthdays = filter_for_birthday_tickets([ticket], day)
 
         assert [birthday.age for birthday in birthdays] == expected_ages
 
-    def test_birthday_filter_preserves_original_ticket(self, fixed_today):
+    def test_birthday_filter_preserves_original_ticket(self):
         ticket = Ticket("A", "Test ticket", "open", datetime.date(2021, 3, 1))
 
-        [birthday] = filter_for_birthday_tickets([ticket])
+        [birthday] = filter_for_birthday_tickets([ticket], datetime.date(2022, 3, 1))
 
         assert birthday.ticket is ticket
 
-    def test_birthday_ticket__age_correctly_calculated(self, fixed_today):
+    def test_each_birthday_keeps_its_own_reference_date(self):
         ticket = Ticket("B", "DEF Ticket birthday", "open", datetime.date(2018, 3, 1))
-        assert BirthdayTicket(ticket).age == 4
 
-    def test_filter_for_birthday_tickets(self, fixed_today):
+        [first] = filter_for_birthday_tickets([ticket], datetime.date(2019, 3, 1))
+        assert filter_for_birthday_tickets([ticket], datetime.date(2022, 2, 28)) == []
+        [fourth] = filter_for_birthday_tickets([ticket], datetime.date(2022, 3, 1))
+
+        assert first.age == 1
+        assert fourth.age == 4
+
+    def test_filter_for_birthday_tickets(self):
+        reference_date = datetime.date(2022, 3, 1)
         matching = Ticket("A", "Opened a year ago", "open", datetime.date(2021, 3, 1))
         tickets = [
             Ticket("E", "Leap-day ticket", "open", datetime.date(2020, 2, 29)),
@@ -73,9 +80,9 @@ class TestTickets:
             Ticket("D", "ABC test ticket not on this month", "open", datetime.date(2021, 5, 1)),
         ]
 
-        result = filter_for_birthday_tickets(tickets)
+        result = filter_for_birthday_tickets(tickets, reference_date)
 
-        assert result == [BirthdayTicket(matching)]
+        assert result == [BirthdayTicket(matching, reference_date)]
 
     def test_collect_open_tickets__two_sources__all_collected(self):
         t1 = [
