@@ -1,5 +1,5 @@
 import datetime
-from calendar import monthrange
+from calendar import isleap
 from collections.abc import Sequence
 from dataclasses import astuple, dataclass
 from typing import TYPE_CHECKING
@@ -21,12 +21,14 @@ class Ticket:
     def is_tickets_birthday(self) -> bool:
         today = tb_vars.get_today()
         created = self.creation_date
-        if created.year >= today.year or created.month != today.month:
+        if created.year >= today.year:
             return False
 
-        # February 29 birthdays fall on February 28 in non-leap years.
-        last_day = monthrange(today.year, today.month)[1]
-        return today.day == min(created.day, last_day)
+        birthday = (created.month, created.day)
+        if birthday == (2, 29) and not isleap(today.year):
+            birthday = (2, 28)
+
+        return (today.month, today.day) == birthday
 
 
 @dataclass
