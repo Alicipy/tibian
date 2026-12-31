@@ -3,7 +3,6 @@ from unittest import mock
 
 import pytest
 
-import tibian.vars
 from tibian.tickets import (
     BirthdayTicket,
     Ticket,
@@ -17,8 +16,7 @@ class TestTickets:
     def test_ticket_construction(self):
         Ticket("A", "ABC Ticket subscription", "open", datetime.date(2019, 2, 1))
 
-    def test_ticket__is_tickets_birthday__is_tickets_birthday(self):
-        tibian.vars.get_today = mock.Mock(return_value=datetime.date(2022, 3, 1))
+    def test_ticket__is_tickets_birthday__is_tickets_birthday(self, fixed_today):
         t = Ticket("A", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1))
         assert t.is_tickets_birthday()
 
@@ -30,22 +28,18 @@ class TestTickets:
             datetime.date(2021, 3, 2),
         ],
     )
-    def test_ticket__is_tickets_birthday__is_not_tickets_birthday(self, day_of_ticket):
-        tibian.vars.get_today = mock.Mock(return_value=datetime.date(2022, 3, 1))
+    def test_ticket__is_tickets_birthday__is_not_tickets_birthday(self, day_of_ticket, fixed_today):
         t = Ticket("A", "ABC Ticket subscription", "open", day_of_ticket)
         assert not t.is_tickets_birthday()
 
     def test_birthday_construction(self):
         BirthdayTicket("B", "DEF Ticket birthday", "open", datetime.date(2018, 4, 3))
 
-    def test_birthday_ticket__age_correctly_calculated(self):
-        tibian.vars.get_today = mock.Mock(return_value=datetime.date(2022, 3, 1))
+    def test_birthday_ticket__age_correctly_calculated(self, fixed_today):
         t = BirthdayTicket("B", "DEF Ticket birthday", "open", datetime.date(2018, 3, 1))
         assert t.age == 4
 
-    def test_filter_for_birthday_tickets(self):
-        tibian.vars.get_today = mock.Mock(return_value=datetime.date(2022, 3, 1))
-
+    def test_filter_for_birthday_tickets(self, fixed_today):
         tickets = [
             Ticket("A", "ABC test ticket opened a year ago", "open", datetime.date(2021, 3, 1)),
             Ticket("B", "ABC test ticket opened today", "open", datetime.date(2022, 3, 1)),
@@ -61,7 +55,7 @@ class TestTickets:
 
         result = filter_for_birthday_tickets(tickets)
 
-        assert expected == result, tibian.vars.DAY
+        assert expected == result
 
     def test_collect_open_tickets__two_sources__all_collected(self):
         t1 = [
