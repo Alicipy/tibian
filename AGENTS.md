@@ -27,6 +27,9 @@ Use `freezegun` for date-sensitive tests and `requests-mock` for HTTP integratio
 
 ## Commits and Pull Requests
 
+Make one atomic commit per logical change. For example, separate a Python
+version bump from refactoring that uses newer syntax.
+
 Use short, imperative commit subjects with prefixes such as `feat:`, `fix:`,
 or `chore:`. Include sample stdout in pull requests that change announcement text.
 
