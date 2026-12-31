@@ -13,6 +13,8 @@ Right now, the project is in a very early stage and it's not fully functional.
 Installation + Usage
 --------------------
 
+Tibian requires Python 3.11 or newer. CI tests Python 3.11 through 3.15.
+
 To install the package, simply do::
 
     pip install tibian

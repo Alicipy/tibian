@@ -1,4 +1,4 @@
-from typing import Any, Union
+from typing import Any
 
 import yaml
 from pydantic import BaseModel
@@ -14,8 +14,8 @@ _DEFAULT_CONFIG_PATH = tibian.vars.get_std_config_filepath()
 
 
 class TibianConfig(BaseModel):
-    sources: list[Union[AzureSource, JiraSource, TaigaSource]]
-    destinations: list[Union[StdoutTarget, TeamsTarget]]
+    sources: list[AzureSource | JiraSource | TaigaSource]
+    destinations: list[StdoutTarget | TeamsTarget]
 
 
 def load_config(filepath: str = _DEFAULT_CONFIG_PATH) -> TibianConfig:

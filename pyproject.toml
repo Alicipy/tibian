@@ -2,7 +2,7 @@
 name = "tibian"
 description = "Ticket birthday announcer: A package to announce all creation birthdays of your tickets that live (too) long enough"
 authors = [{ name = "Stefan Kraus", email = "dev@stefankraus.org" }]
-requires-python = "~=3.9"
+requires-python = ">=3.11,<4"
 readme = "README.rst"
 license = "MIT"
 dynamic = ["version"]

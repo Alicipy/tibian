@@ -1,4 +1,4 @@
-from typing import Any, Literal, Union
+from typing import Any, Literal
 
 import dateutil.parser
 import requests
@@ -35,7 +35,7 @@ class TaigaSource(TicketSource):
         return f"{self.url}{TAIGA_API_PATH.strip('/')}/userstories"
 
     def _request_issues(self, search_url: str) -> list[dict[str, Any]]:
-        query_params: dict[str, Union[float, str]] = {
+        query_params: dict[str, float | str] = {
             "project": self.project,
             "status__is_closed": "false",
         }
