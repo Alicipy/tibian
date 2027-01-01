@@ -6,7 +6,7 @@ from tibian.anniversaries import anniversary_years
 
 
 @pytest.mark.parametrize(
-    ("original_date", "reference_date", "expected_years"),
+    ("creation_date", "reference_date", "expected_years"),
     [
         (date(2019, 3, 1), date(2022, 3, 1), 3),
         (date(2021, 2, 1), date(2022, 3, 1), None),
@@ -17,8 +17,8 @@ from tibian.anniversaries import anniversary_years
         (date(2020, 2, 28), date(2024, 2, 29), None),
     ],
 )
-def test_counts_years_only_on_anniversaries(original_date, reference_date, expected_years):
-    assert anniversary_years(original_date, reference_date) == expected_years
+def test_counts_years_only_on_anniversaries(creation_date, reference_date, expected_years):
+    assert anniversary_years(creation_date, reference_date) == expected_years
 
 
 @pytest.mark.parametrize(
