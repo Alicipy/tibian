@@ -65,7 +65,10 @@ Development
 We are always happy about active support. If you want to actively develop on tibian, follow the next few commands.
 We use uv for the development of tibian. You can install it with the following command::
 
-    pip install uv
+    pip install uv==0.13.9
+
+When resolving dependencies, uv excludes releases uploaded in the last
+three days. This setting requires uv 0.9.17 or newer.
 
 To install all development dependencies, run::
 

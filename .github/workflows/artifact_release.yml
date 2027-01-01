@@ -19,8 +19,8 @@ jobs:
           python-version: '3.x'
       - name: Build package
         run: |
-          pip install uv
-          uv sync
+          pip install uv==0.13.9
+          uv sync --locked
           uv build
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
