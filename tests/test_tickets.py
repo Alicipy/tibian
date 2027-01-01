@@ -33,7 +33,7 @@ class TestTickets:
         assert not t.is_tickets_birthday(datetime.date(2022, 3, 1))
 
     @pytest.mark.parametrize(
-        ("created", "reference_date", "expected_ages"),
+        ("created", "reference_date", "expected_years"),
         [
             ("2020-02-29", "2023-02-28", [3]),
             ("2020-02-29", "2024-02-28", []),
@@ -44,13 +44,13 @@ class TestTickets:
             ("2026-03-01", "2025-03-01", []),
         ],
     )
-    def test_birthday_filter_calendar_boundaries(self, created, reference_date, expected_ages):
+    def test_birthday_filter_calendar_boundaries(self, created, reference_date, expected_years):
         ticket = Ticket("A", "Test ticket", "open", datetime.date.fromisoformat(created))
 
         day = datetime.date.fromisoformat(reference_date)
         birthdays = filter_for_birthday_tickets([ticket], day)
 
-        assert [birthday.age for birthday in birthdays] == expected_ages
+        assert [birthday.years for birthday in birthdays] == expected_years
 
     def test_birthday_filter_preserves_original_ticket(self):
         ticket = Ticket("A", "Test ticket", "open", datetime.date(2021, 3, 1))
@@ -59,15 +59,15 @@ class TestTickets:
 
         assert birthday.ticket is ticket
 
-    def test_each_birthday_keeps_its_own_reference_date(self):
+    def test_completed_years_on_different_anniversaries(self):
         ticket = Ticket("B", "DEF Ticket birthday", "open", datetime.date(2018, 3, 1))
 
         [first] = filter_for_birthday_tickets([ticket], datetime.date(2019, 3, 1))
         assert filter_for_birthday_tickets([ticket], datetime.date(2022, 2, 28)) == []
         [fourth] = filter_for_birthday_tickets([ticket], datetime.date(2022, 3, 1))
 
-        assert first.age == 1
-        assert fourth.age == 4
+        assert first.years == 1
+        assert fourth.years == 4
 
     def test_filter_for_birthday_tickets(self):
         reference_date = datetime.date(2022, 3, 1)
@@ -82,7 +82,7 @@ class TestTickets:
 
         result = filter_for_birthday_tickets(tickets, reference_date)
 
-        assert result == [BirthdayTicket(matching, reference_date)]
+        assert result == [BirthdayTicket(matching, years=1)]
 
     def test_collect_open_tickets__two_sources__all_collected(self):
         t1 = [

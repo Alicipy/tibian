@@ -29,21 +29,17 @@ class Ticket:
         return (reference_date.month, reference_date.day) == birthday
 
 
-@dataclass
+@dataclass(frozen=True)
 class BirthdayTicket:
     ticket: Ticket
-    reference_date: datetime.date
-
-    @property
-    def age(self) -> int:
-        return self.reference_date.year - self.ticket.creation_date.year
+    years: int
 
 
 def filter_for_birthday_tickets(
     open_tickets: list[Ticket], reference_date: datetime.date
 ) -> list[BirthdayTicket]:
     return [
-        BirthdayTicket(ticket, reference_date)
+        BirthdayTicket(ticket, years=reference_date.year - ticket.creation_date.year)
         for ticket in open_tickets
         if ticket.is_tickets_birthday(reference_date)
     ]

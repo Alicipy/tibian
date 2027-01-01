@@ -39,7 +39,7 @@ class TeamsTarget(Target):
             body["facts"] = [
                 {
                     "name": birthday.ticket.name,
-                    "value": f"{birthday.ticket.title} ({birthday.age} year(s))",
+                    "value": f"{birthday.ticket.title} ({birthday.years} year(s))",
                 }
                 for birthday in birthday_tickets
             ]

@@ -26,11 +26,11 @@ class TestTeamsTarget:
         birthday_tickets = [
             BirthdayTicket(
                 Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1)),
-                fixed_today,
+                years=1,
             ),
             BirthdayTicket(
                 Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1)),
-                fixed_today,
+                years=3,
             ),
         ]
 
