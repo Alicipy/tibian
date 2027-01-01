@@ -27,7 +27,7 @@ tibian = "tibian.main:main"
 
 [dependency-groups]
 dev = [
-    "uv>=0.7.2,<0.8",
+    "uv>=0.13,<0.14",
     "pre-commit>=4.2.0,<5",
     "pytest>=8.3.5,<9",
     "pytest-cov>=6.1.1,<7",
@@ -35,6 +35,10 @@ dev = [
     "freezegun>=1.5.1,<2",
     "requests-mock>=1.12.1,<2",
 ]
+
+[tool.uv]
+required-version = ">=0.9.17"
+exclude-newer = "3 days"
 
 [tool.hatch.version]
 source = "uv-dynamic-versioning"

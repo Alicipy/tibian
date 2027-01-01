@@ -63,9 +63,10 @@ Development
 -----------
 
 We are always happy about active support. If you want to actively develop on tibian, follow the next few commands.
-We use uv for the development of tibian. You can install it with the following command::
-
-    pip install uv
+Install `uv <https://docs.astral.sh/uv/getting-started/installation/>`_
+to work on Tibian. The project sets a minimum uv version in ``pyproject.toml``
+and excludes packages uploaded in the last three days when resolving dependencies.
+CI and release builds use the version of uv recorded in ``uv.lock``.
 
 To install all development dependencies, run::
 
