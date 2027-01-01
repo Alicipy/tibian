@@ -37,7 +37,7 @@ class TestTeamsTarget:
         teams = teams_target_mock
         requests_mock.post(str(teams.url))
 
-        teams.announce_birthdays(birthday_tickets)
+        teams.announce_birthdays(birthday_tickets, report_date=fixed_today)
 
         history = requests_mock.request_history[0]
         assert history.method == "POST"
@@ -55,7 +55,7 @@ class TestTeamsTarget:
         teams = teams_target_mock
         requests_mock.post(str(teams.url))
 
-        teams.announce_birthdays(birthday_tickets)
+        teams.announce_birthdays(birthday_tickets, report_date=fixed_today)
 
         history = requests_mock.request_history[0]
 

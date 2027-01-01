@@ -9,7 +9,7 @@ class TestStdoutTarget:
         stdout = StdoutTarget(name="stdout_name")
         assert stdout.name == "stdout_name"
 
-    def test_get_open_tickets(self, capsys):
+    def test_get_open_tickets(self, capsys, fixed_today):
         birthday_tickets = [
             BirthdayTicket(
                 Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1)),
@@ -22,7 +22,7 @@ class TestStdoutTarget:
         ]
 
         stdout = StdoutTarget(name="stdout_name", type="stdout")
-        stdout.announce_birthdays(birthday_tickets)
+        stdout.announce_birthdays(birthday_tickets, report_date=fixed_today)
 
         captured = capsys.readouterr()
 

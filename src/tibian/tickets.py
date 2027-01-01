@@ -43,7 +43,10 @@ def collect_open_tickets(sources: Sequence["TicketSource"]) -> list[Ticket]:
 
 
 def announce_birthdays(
-    targets: Sequence[Target], birthday_tickets: Sequence[BirthdayTicket]
+    targets: Sequence[Target],
+    birthday_tickets: Sequence[BirthdayTicket],
+    *,
+    report_date: datetime.date,
 ) -> None:
     for target in targets:
-        target.announce_birthdays(birthday_tickets)
+        target.announce_birthdays(birthday_tickets, report_date=report_date)
