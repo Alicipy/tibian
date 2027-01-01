@@ -696,7 +696,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=6.1.1,<7" },
     { name = "pytest-mock", specifier = ">=3.14.0,<4" },
     { name = "requests-mock", specifier = ">=1.12.1,<2" },
-    { name = "uv", specifier = "==0.13.9" },
+    { name = "uv", specifier = ">=0.13,<0.14" },
 ]
 
 [[package]]

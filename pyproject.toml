@@ -27,7 +27,7 @@ tibian = "tibian.main:main"
 
 [dependency-groups]
 dev = [
-    "uv==0.13.9",
+    "uv>=0.13,<0.14",
     "pre-commit>=4.2.0,<5",
     "pytest>=8.3.5,<9",
     "pytest-cov>=6.1.1,<7",
