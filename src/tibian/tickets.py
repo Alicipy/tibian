@@ -1,5 +1,4 @@
 import datetime
-from calendar import isleap
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
@@ -7,6 +6,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from tibian.sources.ticketsource import TicketSource
 
+from tibian.anniversaries import anniversary_years
 from tibian.targets.target import Target
 
 
@@ -16,17 +16,6 @@ class Ticket:
     title: str
     status: str
     creation_date: datetime.date
-
-    def is_tickets_birthday(self, reference_date: datetime.date) -> bool:
-        created = self.creation_date
-        if created.year >= reference_date.year:
-            return False
-
-        birthday = (created.month, created.day)
-        if birthday == (2, 29) and not isleap(reference_date.year):
-            birthday = (2, 28)
-
-        return (reference_date.month, reference_date.day) == birthday
 
 
 @dataclass(frozen=True)
@@ -38,11 +27,12 @@ class BirthdayTicket:
 def filter_for_birthday_tickets(
     open_tickets: list[Ticket], reference_date: datetime.date
 ) -> list[BirthdayTicket]:
-    return [
-        BirthdayTicket(ticket, years=reference_date.year - ticket.creation_date.year)
-        for ticket in open_tickets
-        if ticket.is_tickets_birthday(reference_date)
-    ]
+    birthdays = []
+    for ticket in open_tickets:
+        years = anniversary_years(ticket.creation_date, reference_date)
+        if years is not None:
+            birthdays.append(BirthdayTicket(ticket, years=years))
+    return birthdays
 
 
 def collect_open_tickets(sources: Sequence["TicketSource"]) -> list[Ticket]:
