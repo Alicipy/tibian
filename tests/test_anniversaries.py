@@ -8,19 +8,27 @@ from tibian.anniversaries import anniversary_years
 @pytest.mark.parametrize(
     ("start", "reference_date", "expected_years"),
     [
-        ("2019-03-01", "2022-03-01", 3),
-        ("2021-02-01", "2022-03-01", None),
-        ("2021-03-02", "2022-03-01", None),
-        ("2025-03-01", "2025-03-01", None),
-        ("2026-03-01", "2025-03-01", None),
-        ("2020-02-29", "2023-02-28", 3),
-        ("2020-02-29", "2024-02-28", None),
-        ("2020-02-29", "2024-02-29", 4),
-        ("2020-02-29", "2025-03-01", None),
-        ("2020-02-28", "2024-02-29", None),
-        ("2020-02-28", "2023-02-28", 3),
+        (date(2019, 3, 1), date(2022, 3, 1), 3),
+        (date(2021, 2, 1), date(2022, 3, 1), None),
+        (date(2021, 3, 2), date(2022, 3, 1), None),
+        (date(2025, 3, 1), date(2025, 3, 1), None),
+        (date(2026, 3, 1), date(2025, 3, 1), None),
+        (date(2020, 2, 28), date(2023, 2, 28), 3),
+        (date(2020, 2, 28), date(2024, 2, 29), None),
     ],
 )
-def test_anniversary_years(start, reference_date, expected_years):
-    years = anniversary_years(date.fromisoformat(start), date.fromisoformat(reference_date))
-    assert years == expected_years
+def test_returns_completed_years_only_on_an_anniversary(start, reference_date, expected_years):
+    assert anniversary_years(start, reference_date) == expected_years
+
+
+@pytest.mark.parametrize(
+    ("reference_date", "expected_years"),
+    [
+        (date(2023, 2, 28), 3),
+        (date(2024, 2, 28), None),
+        (date(2024, 2, 29), 4),
+        (date(2025, 3, 1), None),
+    ],
+)
+def test_february_29_anniversary_falls_on_last_day_of_february(reference_date, expected_years):
+    assert anniversary_years(date(2020, 2, 29), reference_date) == expected_years
