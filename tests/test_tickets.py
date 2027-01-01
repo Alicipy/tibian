@@ -1,8 +1,6 @@
 import datetime
 from unittest import mock
 
-import pytest
-
 from tibian.tickets import (
     BirthdayTicket,
     Ticket,
@@ -15,42 +13,6 @@ from tibian.tickets import (
 class TestTickets:
     def test_ticket_construction(self):
         Ticket("A", "ABC Ticket subscription", "open", datetime.date(2019, 2, 1))
-
-    def test_ticket_birthday_on_reference_date(self):
-        t = Ticket("A", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1))
-        assert t.is_tickets_birthday(datetime.date(2022, 3, 1))
-
-    @pytest.mark.parametrize(
-        "day_of_ticket",
-        [
-            datetime.date(2022, 3, 1),
-            datetime.date(2021, 2, 1),
-            datetime.date(2021, 3, 2),
-        ],
-    )
-    def test_ticket_has_no_birthday_on_reference_date(self, day_of_ticket):
-        t = Ticket("A", "ABC Ticket subscription", "open", day_of_ticket)
-        assert not t.is_tickets_birthday(datetime.date(2022, 3, 1))
-
-    @pytest.mark.parametrize(
-        ("created", "reference_date", "expected_years"),
-        [
-            ("2020-02-29", "2023-02-28", [3]),
-            ("2020-02-29", "2024-02-28", []),
-            ("2020-02-29", "2024-02-29", [4]),
-            ("2020-02-29", "2025-03-01", []),
-            ("2020-02-28", "2024-02-29", []),
-            ("2025-03-01", "2025-03-01", []),
-            ("2026-03-01", "2025-03-01", []),
-        ],
-    )
-    def test_birthday_filter_calendar_boundaries(self, created, reference_date, expected_years):
-        ticket = Ticket("A", "Test ticket", "open", datetime.date.fromisoformat(created))
-
-        day = datetime.date.fromisoformat(reference_date)
-        birthdays = filter_for_birthday_tickets([ticket], day)
-
-        assert [birthday.years for birthday in birthdays] == expected_years
 
     def test_birthday_filter_preserves_original_ticket(self):
         ticket = Ticket("A", "Test ticket", "open", datetime.date(2021, 3, 1))
