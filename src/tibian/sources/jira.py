@@ -53,7 +53,7 @@ class JiraSource(TicketSource):
         return open_issues
 
     def _get_jira_search_url(self) -> str:
-        return f"{self.url}{JIRA_API_PATH.strip('/')}/search/jql"
+        return f"{str(self.url).rstrip('/')}{JIRA_API_PATH}/search/jql"
 
     def _extract_ticket_from_issue(self, issue: dict[str, Any]) -> Ticket:
         fields = issue["fields"]

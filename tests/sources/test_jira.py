@@ -1,6 +1,7 @@
 import datetime
 
 import pytest
+from pydantic import HttpUrl
 
 from tibian.sources.jira import JiraSource
 from tibian.tickets import Ticket
@@ -17,6 +18,14 @@ def jira_source():
 
 
 class TestJiraSource:
+    @pytest.mark.parametrize("base_path", ["/tracker", "/tracker/"])
+    def test_preserves_installation_path(self, jira_source, base_path):
+        jira_source.url = HttpUrl(f"https://jira.example.org{base_path}")
+
+        url = jira_source._get_jira_search_url()
+
+        assert url == "https://jira.example.org/tracker/rest/api/3/search/jql"
+
     def test_correct_initialization(self, jira_source):
         assert jira_source.name == "jira_name"
         assert jira_source.project == "jira_project"

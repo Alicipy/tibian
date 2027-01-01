@@ -17,6 +17,15 @@ def taiga_source():
     )
 
 
+@pytest.mark.parametrize("base_path", ["/tracker", "/tracker/"])
+def test_preserves_installation_path(taiga_source, base_path):
+    taiga_source.url = HttpUrl(f"https://taiga.example.org{base_path}")
+
+    url = taiga_source._get_taiga_search_url()
+
+    assert url == "https://taiga.example.org/tracker/api/v1/userstories"
+
+
 def test_get_open_tickets(taiga_source, requests_mock):
     mock_stories = [
         {
