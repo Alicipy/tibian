@@ -32,7 +32,7 @@ class TaigaSource(TicketSource):
         return open_issues
 
     def _get_taiga_search_url(self) -> str:
-        return f"{self.url}{TAIGA_API_PATH.strip('/')}/userstories"
+        return f"{str(self.url).rstrip('/')}{TAIGA_API_PATH}/userstories"
 
     def _request_issues(self, search_url: str) -> list[dict[str, Any]]:
         query_params: dict[str, float | str] = {
