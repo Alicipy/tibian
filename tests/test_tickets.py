@@ -67,11 +67,11 @@ class TestTickets:
 
         assert open_tickets == []
 
-    def test_announce_birthdays__multiple_targets(self):
+    def test_announce_birthdays__multiple_targets(self, fixed_today):
         ts = [mock.Mock(), mock.Mock()]
         birthday_tickets = [mock.Mock(), mock.Mock()]
 
-        announce_birthdays(ts, birthday_tickets)
+        announce_birthdays(ts, birthday_tickets, report_date=fixed_today)
 
         for t in ts:
-            t.announce_birthdays.assert_called_once_with(birthday_tickets)
+            t.announce_birthdays.assert_called_once_with(birthday_tickets, report_date=fixed_today)

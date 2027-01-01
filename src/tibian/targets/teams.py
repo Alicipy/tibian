@@ -1,5 +1,6 @@
 import json
 from collections.abc import Sequence
+from datetime import date
 from typing import TYPE_CHECKING, Literal
 
 import requests
@@ -8,7 +9,6 @@ from pydantic import HttpUrl
 if TYPE_CHECKING:
     from tibian.tickets import BirthdayTicket
 
-import tibian.vars
 from tibian.targets.target import Target
 
 
@@ -16,7 +16,9 @@ class TeamsTarget(Target):
     type: Literal["teams"] = "teams"
     url: HttpUrl
 
-    def announce_birthdays(self, birthday_tickets: Sequence["BirthdayTicket"]) -> None:
+    def announce_birthdays(
+        self, birthday_tickets: Sequence["BirthdayTicket"], *, report_date: date
+    ) -> None:
         base_content = {
             "@type": "MessageCard",
             "@context": "http://schema.org/extensions",
@@ -24,7 +26,7 @@ class TeamsTarget(Target):
             "summary": "Birthdays",
             "sections": [
                 {
-                    "activityTitle": f"{tibian.vars.get_today()}",
+                    "activityTitle": report_date.isoformat(),
                     "facts": [],
                     "text": "",
                     "markdown": True,
