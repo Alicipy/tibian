@@ -25,10 +25,12 @@ class TestTeamsTarget:
     def test_announces_birthdays(self, teams_target_mock, requests_mock, fixed_today):
         birthday_tickets = [
             BirthdayTicket(
-                Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1))
+                Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1)),
+                years=1,
             ),
             BirthdayTicket(
-                Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1))
+                Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1)),
+                years=3,
             ),
         ]
 
