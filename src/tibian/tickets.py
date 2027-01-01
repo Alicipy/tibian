@@ -27,12 +27,11 @@ class BirthdayTicket:
 def filter_for_birthday_tickets(
     open_tickets: list[Ticket], reference_date: datetime.date
 ) -> list[BirthdayTicket]:
-    birthdays = []
-    for ticket in open_tickets:
-        years = anniversary_years(ticket.creation_date, reference_date)
-        if years is not None:
-            birthdays.append(BirthdayTicket(ticket, years=years))
-    return birthdays
+    return [
+        BirthdayTicket(ticket, years=years)
+        for ticket in open_tickets
+        if (years := anniversary_years(ticket.creation_date, reference_date))
+    ]
 
 
 def collect_open_tickets(sources: Sequence["TicketSource"]) -> list[Ticket]:
