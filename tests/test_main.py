@@ -13,7 +13,7 @@ def test_each_run_uses_its_start_date_even_across_midnight(mocker, requests_mock
     requests_mock.post(str(teams.url))
     config = TibianConfig(sources=[], destinations=[teams])
     mocker.patch("tibian.main.load_config", return_value=config)
-    ticket = Ticket("A", "Test ticket", "open", date(2021, 12, 31))
+    ticket = Ticket("A", "Test ticket", "open", date(2021, 12, 31), source_name="engineering")
 
     with freeze_time("2024-12-31 23:59:59") as clock:
 

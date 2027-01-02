@@ -79,17 +79,25 @@ class TestJiraSource:
         tickets = jira_source.get_open_tickets()
 
         assert tickets == [
-            Ticket("ABC-123", "ABC Ticket subscription", "Open", datetime.date(2020, 1, 1)),
+            Ticket(
+                "ABC-123",
+                "ABC Ticket subscription",
+                "Open",
+                datetime.date(2020, 1, 1),
+                source_name="jira_name",
+            ),
             Ticket(
                 "ABC-456",
                 "ABC Ticket subscription 2",
                 "Implement",
                 datetime.date(2021, 2, 3),
+                source_name="jira_name",
             ),
             Ticket(
                 "ABC-789",
                 "ABC Ticket subscription 3",
                 "Open",
                 datetime.date(2022, 4, 5),
+                source_name="jira_name",
             ),
         ]

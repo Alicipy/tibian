@@ -12,11 +12,23 @@ class TestStdoutTarget:
     def test_get_open_tickets(self, capsys, fixed_today):
         birthday_tickets = [
             BirthdayTicket(
-                Ticket("A", "ABC Ticket subscription", "open", datetime.date(2021, 3, 1)),
+                Ticket(
+                    "A",
+                    "ABC Ticket subscription",
+                    "open",
+                    datetime.date(2021, 3, 1),
+                    source_name="engineering",
+                ),
                 years=1,
             ),
             BirthdayTicket(
-                Ticket("B", "ABC Ticket subscription", "open", datetime.date(2019, 3, 1)),
+                Ticket(
+                    "B",
+                    "ABC Ticket subscription",
+                    "open",
+                    datetime.date(2019, 3, 1),
+                    source_name="engineering",
+                ),
                 years=3,
             ),
         ]

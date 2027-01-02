@@ -94,6 +94,7 @@ class AzureSource(TicketSource):
                         ticket_fields["System.Title"],
                         ticket_fields["System.State"],
                         dateutil.parser.parse(ticket_fields["System.CreatedDate"]).date(),
+                        source_name=self.name,
                     )
                 )
 
