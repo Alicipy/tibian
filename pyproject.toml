@@ -52,5 +52,5 @@ line-length = 100
 extend-select = ['E', 'I', 'UP']
 
 [build-system]
-requires = ["hatchling", "uv-dynamic-versioning>=0.8.1,<0.9.0"]
+requires = ["hatchling", "uv-dynamic-versioning>=0.14.1,<0.15"]
 build-backend = "hatchling.build"
