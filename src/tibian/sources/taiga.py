@@ -59,5 +59,4 @@ class TaigaSource(TicketSource):
         status = story["status_extra_info"]["name"]
         created = dateutil.parser.parse(story["created_date"]).date()
 
-        ticket = Ticket(key, title, status, created)
-        return ticket
+        return Ticket(key, title, status, created, source_name=self.name)

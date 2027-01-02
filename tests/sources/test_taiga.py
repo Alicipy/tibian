@@ -57,11 +57,13 @@ def test_get_open_tickets(taiga_source, requests_mock):
             title="Fix login issue",
             status="In Progress",
             creation_date=datetime.date(2023, 1, 5),
+            source_name="taiga-source",
         ),
         Ticket(
             name="102",
             title="Add new feature",
             status="Open",
             creation_date=datetime.date(2023, 3, 18),
+            source_name="taiga-source",
         ),
     ]

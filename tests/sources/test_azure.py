@@ -68,11 +68,13 @@ def test_get_open_tickets(azure_source, requests_mock):
             title="Fix login issue",
             status="In Progress",
             creation_date=datetime.date(2023, 1, 5),
+            source_name="azure-source",
         ),
         Ticket(
             name="456",
             title="Add new feature",
             status="New",
             creation_date=datetime.date(2023, 3, 18),
+            source_name="azure-source",
         ),
     ]

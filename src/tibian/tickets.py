@@ -16,6 +16,7 @@ class Ticket:
     title: str
     status: str
     creation_date: datetime.date
+    source_name: str
 
 
 @dataclass(frozen=True)

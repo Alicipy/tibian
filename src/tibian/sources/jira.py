@@ -61,8 +61,7 @@ class JiraSource(TicketSource):
         title = fields["summary"]
         status = fields["status"]["name"]
         created = dateutil.parser.parse(fields["created"]).date()
-        ticket = Ticket(key, title, status, created)
-        return ticket
+        return Ticket(key, title, status, created, source_name=self.name)
 
     def _build_jql_query(self) -> str:
         return f"project = {self.project} AND \
