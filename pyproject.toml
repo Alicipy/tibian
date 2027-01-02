@@ -12,8 +12,8 @@ keywords = [
     "birthdays",
 ]
 dependencies = [
-    "requests>=2.32.3,<3",
-    "python-dateutil>=2.9.0.post0,<3",
+    "requests>=2.34.2,<3",
+    "python-dateutil>=2.9.0.post0,<5",
     "PyYAML>=6.0.2,<7",
     "pydantic>=2.11.4,<3",
 ]
@@ -27,10 +27,10 @@ tibian = "tibian.main:main"
 
 [dependency-groups]
 dev = [
-    "uv>=0.13,<0.14",
+    "uv>=0.14,<0.15",
     "pre-commit>=4.2.0,<5",
-    "pytest>=8.3.5,<9",
-    "pytest-cov>=6.1.1,<7",
+    "pytest>=9.0.3,<10",
+    "pytest-cov>=7.1.0,<8",
     "pytest-mock>=3.14.0,<4",
     "freezegun>=1.5.1,<2",
     "requests-mock>=1.12.1,<2",
@@ -52,5 +52,5 @@ line-length = 100
 extend-select = ['E', 'I', 'UP']
 
 [build-system]
-requires = ["hatchling", "uv-dynamic-versioning>=0.8.1,<0.9.0"]
+requires = ["hatchling", "uv-dynamic-versioning>=0.14.1,<0.15"]
 build-backend = "hatchling.build"
